@@ -18,6 +18,7 @@ small,.muted{color:var(--muted)}small{font-size:13px}.eyebrow{font-size:13px;fon
 button,.button{font:inherit;font-weight:650;color:var(--green);padding:9px 15px;border:1px solid var(--line);background:var(--white);border-radius:9px;min-height:44px;cursor:pointer}button:hover,.button:hover{border-color:var(--green)}button.primary{color:white;background:var(--green);border-color:var(--green)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #477460;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 34px}.metric,.panel,.row{background:var(--white);border:1px solid var(--line);border-radius:14px}.metric{padding:14px 18px}.metric strong{display:block;font:32px Georgia,serif}.stack{display:grid;gap:14px}.panel{padding:clamp(16px,4vw,27px)}.row{padding:12px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.section{margin-top:23px}.page-head{display:grid;gap:10px;margin-bottom:24px}.lesson{max-width:740px;margin:auto}.progress{display:flex;gap:5px;margin:4px 0 24px}.progress span{flex:1;height:5px;border-radius:4px;background:var(--line)}.progress span.active{background:var(--green)}
 label{display:block;font-weight:650;margin-bottom:7px}input[type=text]{font:inherit;color:var(--ink);width:100%;border:1px solid #859b8c;border-radius:8px;background:white;padding:10px 12px;min-height:46px}input[readonly]{background:var(--paper)}.transcript p{margin-top:8px}.audio-options select{font:inherit;color:inherit;padding:5px;margin-inline:8px}summary{cursor:pointer;font-weight:650;margin:4px 0}.notice,.feedback{padding:12px 14px;border-radius:8px;background:var(--mint);margin-top:10px}.feedback.bad,.notice.bad{background:#f8e9df;color:var(--error)}.answer{font-weight:650}
+.theory h2{font-size:23px;margin-bottom:8px}.theory-example+.theory-example{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.theory-example p+p{margin-top:2px}.theory del{color:var(--error)}
 @media(max-width:590px){.bar,main{padding-inline:15px}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:25px}.metric small{font-size:12px}.row button{padding-inline:9px}main{padding-top:22px}}
 </style>
 </head>
@@ -27,6 +28,7 @@ label{display:block;font-weight:650;margin-bottom:7px}input[type=text]{font:inhe
 <main id="main"></main>
 <input type="file" id="import" accept=".json,application/json" hidden>
 <script src="./course-data.js"></script>
+<script src="./theory-data.js"></script>
 <script>
 'use strict';
 const {lessons:course, blocks} = courseData;
@@ -67,7 +69,7 @@ function validate(data) {
     }));
     const checked = sizes.map((_,i) => d.checked?.[i] === true && answers[i].every(v => v.trim()));
     const stage = checked[0] && d.stage > 0 ? 1 : 0;
-    drafts[id] = {stage, repeat:d.repeat, answers, checked, heard:d.heard === true};
+    drafts[id] = {stage, repeat:d.repeat, answers, checked, heard:d.heard === true, theorySeen:d.stage > 0 || d.theorySeen !== false};
   }
   return {version:1, history, drafts, active:Object.hasOwn(drafts,data.active) ? data.active : null};
 }
@@ -141,7 +143,7 @@ function render(focus=false) {
     if (button.dataset.page === page) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
-  const views = {home:homeView,course:courseView,stats:statsView,lesson:lessonView,result:resultView};
+  const views = {home:homeView,course:courseView,stats:statsView,theory:theoryView,lesson:lessonView,result:resultView};
   main.innerHTML = badge() + views[page]();
   if (page === 'lesson') bindLesson();
   if (focus) {
@@ -163,7 +165,7 @@ function homeView() {
     <div class="metrics"><div class="metric"><strong>${done} / ${regular.length}</strong><small>Уроки</small></div>
     <div class="metric"><strong>${checks} / ${reviews.length}</strong><small>Контрольные</small></div>
     <div class="metric"><strong>${last ? last.l+' / '+lessonMap.get(last.id).questions.length : '—'}</strong><small>Последнее аудирование</small></div></div>
-    <section class="stack"><h2>Как проходит урок</h2><p class="muted">Сначала грамматика, затем аудирование. После четырёх тем — контроль. На главной периодически появляется ранее пройденный урок для повторения.</p></section>`;
+    <section class="stack"><h2>Как проходит урок</h2><p class="muted">Перед упражнениями — короткий разбор темы с примерами. Затем грамматика и аудирование. После четырёх тем — контроль. На главной периодически появляется ранее пройденный урок для повторения.</p></section>`;
 }
 function courseView() {
   return intro('Уроки',regular.length+' уроков по порядку. После каждых четырёх тем — контроль.') + blocks.map(block =>
@@ -191,12 +193,32 @@ function start(id, repeat) {
   if (!lesson || lesson.archived) return;
   if (!state.drafts[id]) {
     const questions = repeat && lesson.extra.length ? lesson.extra : lesson.grammar;
-    state.drafts[id] = {stage:0,repeat,answers:[questions.map(() => ''),lesson.questions.map(() => '')],checked:[false,false],heard:false};
+    state.drafts[id] = {stage:0,repeat,answers:[questions.map(() => ''),lesson.questions.map(() => '')],checked:[false,false],heard:false,theorySeen:false};
   }
   state.active = id;
   save();
-  page = 'lesson';
+  page = state.drafts[id].theorySeen ? 'lesson' : 'theory';
   render(true);
+}
+function theoryView() {
+  const lesson = lessonMap.get(state.active);
+  const draft = state.drafts[lesson.id];
+  const note = lessonTheory[lesson.id];
+  const review = lesson.review && blocks.find(block => block.review === lesson.id);
+  const heading = lesson.review || draft.repeat ? 'Краткое повторение' : 'Перед уроком';
+  const content = note ? `<section class="panel"><h2>Когда использовать</h2><p>${esc(lesson.rule)}</p></section>
+    <section class="panel"><h2>Как построить фразу</h2><p>${esc(note.pattern)}</p></section>
+    <section class="panel"><h2>Примеры</h2>${note.examples.map(([example,translation]) => `<div class="theory-example">
+      <p lang="en"><strong>${esc(example)}</strong></p><p class="muted">${esc(translation)}</p></div>`).join('')}</section>
+    <section class="panel"><h2>Типичная ошибка</h2>
+      <p><del lang="en">${esc(note.mistake[0])}</del></p><p><strong lang="en">${esc(note.mistake[1])}</strong></p>
+      <p class="muted">${esc(note.mistake[2])}</p></section>`
+    : `<section class="panel"><h2>Что вспомнить</h2><p>${esc(lesson.rule)}</p></section>
+      ${(review?.lessons || []).map(id => `<section class="panel"><h2>${esc(lessonMap.get(id).theme)}</h2>
+        <p>${esc(lessonTheory[id].pattern)}</p></section>`).join('')}`;
+  return `<article class="lesson theory"><div class="page-head"><p class="eyebrow">${heading}</p>
+    <h1 tabindex="-1">${esc(lesson.theme)}</h1><p class="muted">${esc(lesson.title)}</p></div>
+    <div class="stack">${content}<div class="actions"><button id="leave-theory" class="primary" type="button">${draft.theorySeen ? 'К упражнениям' : 'Начать упражнения'}</button></div></div></article>`;
 }
 function qView(question,i,answer,checked,stage) {
   const ok = correct(question,answer);
@@ -222,7 +244,7 @@ function lessonView() {
     : '<button class="primary" id="finish" type="button">Завершить урок</button>';
   return `<article class="lesson"><div class="page-head"><p class="eyebrow">${stage+1} / ${stageNames.length} · ${stageNames[stage]}</p><h1 tabindex="-1">${lesson.title}</h1><p class="muted">${lesson.theme} · 5–10 минут</p></div>
   <div class="progress" aria-hidden="true">${stageNames.map((_,i) => `<span class="${i<=stage?'active':''}"></span>`).join('')}</div>
-  <div class="stack">${stage===0 ? `<div class="panel"><p>${lesson.rule}</p>${lesson.source ? `<p><small>${lesson.source}</small></p>` : ''}</div>` : ''}
+  <div class="stack">${stage===0 ? `<div class="actions"><button id="open-theory" type="button">Разбор темы</button></div>${lesson.source ? `<p><small>${esc(lesson.source)}</small></p>` : ''}` : ''}
   ${stage===1 ? `<div class="panel stack"><h2>Послушай и ответь</h2><p class="muted">Сначала послушай в обычном темпе и улови смысл. При повторе проверь детали, затем ответь по-английски.</p>
     <div class="actions"><button id="speak-audio" type="button">Слушать</button><button id="stop-audio" type="button">Остановить</button><button id="speed" type="button">Темп 1×</button></div>
     <details class="audio-options"><summary>Произношение</summary><p><label for="accent">Акцент</label><select id="accent"><option value="auto">Авто</option><option value="en-GB">Британский</option><option value="en-US">Американский</option></select></p><p class="muted"><small>Качество звучания зависит от голосов, установленных на устройстве. Приложение выбирает улучшенные офлайн-голоса, когда они доступны.</small></p></details>
@@ -389,6 +411,16 @@ document.addEventListener('click',event => {
   if (!button) return;
   if (button.dataset.page) { page=button.dataset.page; render(true); }
   if (button.dataset.start) start(button.dataset.start,button.dataset.repeat==='true');
+  if (button.id === 'open-theory' && page === 'lesson') {
+    page = 'theory';
+    render(true);
+  }
+  if (button.id === 'leave-theory' && page === 'theory') {
+    state.drafts[state.active].theorySeen = true;
+    save();
+    page = 'lesson';
+    render(true);
+  }
   if (button.id === 'backup') backup();
   if (button.id === 'restore') fileInput.click();
 });
