@@ -1,9 +1,9 @@
 'use strict';
-const cacheName = 'english-daily-iphone-v1';
+const cacheName = 'english-daily-iphone-v2';
 const shell = './index.html';
-const files = [shell, './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const files = [shell, './course-data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files.map(path => new Request(path,{cache:'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys

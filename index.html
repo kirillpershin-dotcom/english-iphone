@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data: blob:; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src data: blob:; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,8 +16,8 @@ header{border-bottom:1px solid var(--line);background:var(--white)}.bar,main{max
 main{padding-block:34px 60px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(34px,6vw,57px);font-weight:500;letter-spacing:-.04em}h2{font-size:30px;font-weight:500;letter-spacing:-.02em}h3{font-size:18px}p+p{margin-top:8px}
 small,.muted{color:var(--muted)}small{font-size:13px}.eyebrow{font-size:13px;font-weight:700}.hero{background:var(--green);color:white;padding:clamp(22px,6vw,50px);border-radius:24px;min-height:248px;display:grid;align-content:center;justify-items:start;gap:13px}.hero p{color:#e1ede5}.hero .primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 button,.button{font:inherit;font-weight:650;color:var(--green);padding:9px 15px;border:1px solid var(--line);background:var(--white);border-radius:9px;min-height:44px;cursor:pointer}button:hover,.button:hover{border-color:var(--green)}button.primary{color:white;background:var(--green);border-color:var(--green)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #477460;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 34px}.metric,.panel,.row{background:var(--white);border:1px solid var(--line);border-radius:14px}.metric{padding:14px 18px}.metric strong{display:block;font:32px Georgia,serif}.stack{display:grid;gap:14px}.panel{padding:clamp(16px,4vw,27px)}.row{padding:12px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.section{margin-top:23px}.page-head{display:grid;gap:10px;margin-bottom:24px}.lesson{max-width:740px;margin:auto}.progress{display:flex;gap:5px;margin:4px 0 24px}.progress span{width:33.33%;height:5px;border-radius:4px;background:var(--line)}.progress span.active{background:var(--green)}
-label{display:block;font-weight:650;margin-bottom:7px}input[type=text]{font:inherit;color:var(--ink);width:100%;border:1px solid #859b8c;border-radius:8px;background:white;padding:10px 12px;min-height:46px}input[readonly]{background:var(--paper)}summary{cursor:pointer;font-weight:650;margin:4px 0}.notice,.feedback{padding:12px 14px;border-radius:8px;background:var(--mint);margin-top:10px}.feedback.bad,.notice.bad{background:#f8e9df;color:var(--error)}.answer{font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 34px}.metric,.panel,.row{background:var(--white);border:1px solid var(--line);border-radius:14px}.metric{padding:14px 18px}.metric strong{display:block;font:32px Georgia,serif}.stack{display:grid;gap:14px}.panel{padding:clamp(16px,4vw,27px)}.row{padding:12px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.section{margin-top:23px}.page-head{display:grid;gap:10px;margin-bottom:24px}.lesson{max-width:740px;margin:auto}.progress{display:flex;gap:5px;margin:4px 0 24px}.progress span{flex:1;height:5px;border-radius:4px;background:var(--line)}.progress span.active{background:var(--green)}
+label{display:block;font-weight:650;margin-bottom:7px}input[type=text]{font:inherit;color:var(--ink);width:100%;border:1px solid #859b8c;border-radius:8px;background:white;padding:10px 12px;min-height:46px}input[readonly]{background:var(--paper)}.transcript p{margin-top:8px}.audio-options select{font:inherit;color:inherit;padding:5px;margin-inline:8px}summary{cursor:pointer;font-weight:650;margin:4px 0}.notice,.feedback{padding:12px 14px;border-radius:8px;background:var(--mint);margin-top:10px}.feedback.bad,.notice.bad{background:#f8e9df;color:var(--error)}.answer{font-weight:650}
 @media(max-width:590px){.bar,main{padding-inline:15px}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:25px}.metric small{font-size:12px}.row button{padding-inline:9px}main{padding-top:22px}}
 </style>
 </head>
@@ -26,22 +26,22 @@ label{display:block;font-weight:650;margin-bottom:7px}input[type=text]{font:inhe
 <p id="offline-state" class="muted" role="status" style="max-width:980px;margin:12px auto 0;padding-inline:24px;font-size:14px">Подготовка уроков к работе без интернета…</p>
 <main id="main"></main>
 <input type="file" id="import" accept=".json,application/json" hidden>
-<script id="course-data" type="application/json">[{"id": "routine", "title": "Обычный день", "theme": "Present Simple · he/she + -s", "source": "Essential §§ 5–7, 94 · Grammar § 2, 110 · Supplementary № 1–10", "rule": "О привычках говорим в Present Simple. После he, she, it добавляем -s или -es. В вопросе does уже несёт это окончание, поэтому дальше идёт обычная форма глагола. Usually обычно стоит перед смысловым глаголом.", "script": "On Mondays, I start work at nine. My colleague Ben starts at ten. He usually cycles to the clinic, but when it rains, he takes the bus. At lunchtime we often walk to a small café across the street. On Fridays, I finish early and pick up my children from school. Ben works late on Fridays, so he goes to the café on his own.", "grammar": [{"prompt": "Ben usually ___ to work. (cycle)", "answers": ["cycles"], "ru": "Бен обычно ездит на работу на велосипеде.", "why": "После Ben (= he) нужна форма с -s."}, {"prompt": "___ your colleague work on Fridays? (вспомогательный глагол)", "answers": ["does"], "ru": "Твой коллега работает по пятницам?", "why": "С your colleague (= he/she) используем does."}, {"prompt": "She ___ work on Sundays. (not / do: только вспомогательный глагол)", "answers": ["does not", "doesn't"], "ru": "Она не работает по воскресеньям.", "why": "Для отрицания с she используем doesn’t + work."}], "questions": [{"prompt": "What time does Ben start work?", "answers": ["At ten.", "ten", "10", "at 10", "10 am", "at 10 am", "ten o’clock", "at ten o’clock", "He starts work at ten", "He starts at ten"], "ru": "В десять.", "why": "В девять начинает рассказчик."}, {"prompt": "How does Ben travel when it rains?", "answers": ["By bus.", "bus", "He takes the bus", "He goes by bus", "the bus"], "ru": "На автобусе.", "why": "Велосипед — его обычный способ добраться до работы."}, {"prompt": "What does the speaker do after work on Fridays?", "answers": ["I pick up my children from school.", "pick up the children", "picks up the children", "picks up the children from school", "picks up their children from school", "pick up my children", "pick up my children from school", "They pick up their children from school"], "ru": "Я забираю детей из школы.", "why": "Здесь можно ответить от лица рассказчика."}], "speak": "Расскажи о своём обычном вечере. Добавь одно предложение о том, что обычно делает кто-то из близких.", "model": "I usually play with my children after work. My wife often reads in the evening.", "review": false, "extra": [{"prompt": "My children ___ basketball on Saturdays. (play)", "answers": ["play"], "ru": "Мои дети играют в баскетбол по субботам.", "why": "Подлежащее во множественном числе, используем play."}, {"prompt": "My colleague ___ to work by train. (go)", "answers": ["goes"], "ru": "Мой коллега ездит на работу на поезде.", "why": "В третьем лице единственного числа go → goes."}, {"prompt": "Where ___ she work? (вспомогательный глагол)", "answers": ["does"], "ru": "Где она работает?", "why": "Для вопроса с she берём does."}]}, {"id": "now", "title": "Сейчас или обычно?", "theme": "Present Simple и Present Continuous", "source": "Essential §§ 3–8 · Grammar §§ 1–4 · Supplementary № 1–10", "rule": "Present Simple описывает привычку. Present Continuous (am/is/are + -ing) подходит для того, что происходит сейчас или временно. Глаголы состояния вроде know обычно идут в простой форме.", "script": "I usually work at a clinic near the park, but this week I'm working from home. Right now, I'm preparing a short talk about walking. My colleague Maya usually sees children in the morning. Today, she's meeting a new family in the afternoon instead. We normally have lunch together on Thursdays, but this week we're talking online after lunch.", "grammar": [{"prompt": "I usually ___ at the clinic. (work)", "answers": ["work"], "ru": "Обычно я работаю в клинике.", "why": "Usually здесь указывает на привычку."}, {"prompt": "Maya ___ to a family right now. (talk)", "answers": ["is talking", "'s talking"], "ru": "Майя прямо сейчас разговаривает с семьёй.", "why": "Для действия в процессе нужны is и форма -ing."}, {"prompt": "I ___ what time the meeting starts. (know)", "answers": ["know"], "ru": "Я знаю, во сколько начинается встреча.", "why": "Know в этом значении описывает состояние."}], "questions": [{"prompt": "Where is the speaker working this week?", "answers": ["From home.", "at home", "home", "I’m working from home", "The speaker is working from home"], "ru": "Из дома.", "why": "Клиника — обычное место работы."}, {"prompt": "What is the talk about?", "answers": ["Walking.", "about walking", "It’s about walking"], "ru": "О ходьбе.", "why": "Рассказчик говорит: a short talk about walking."}, {"prompt": "When is Maya meeting the family?", "answers": ["In the afternoon.", "this afternoon", "afternoon", "today in the afternoon", "She’s meeting them in the afternoon"], "ru": "Днём.", "why": "Утром она обычно принимает детей."}], "speak": "Скажи, где ты обычно работаешь и чем занимаешься сейчас.", "model": "I usually work at the clinic. Right now, I’m practising English at home.", "review": false, "extra": [{"prompt": "Today we ___ in a different room. Use the present continuous. (work)", "answers": ["are working", "'re working"], "ru": "Сегодня мы работаем в другой комнате.", "why": "Для временной ситуации используем are + -ing."}, {"prompt": "Sam usually ___ with the parents first. (talk)", "answers": ["talks"], "ru": "Сэм обычно сначала разговаривает с родителями.", "why": "Привычка, с Sam добавляем -s."}, {"prompt": "I ___ this idea. (like)", "answers": ["like"], "ru": "Мне нравится эта идея.", "why": "Глагол состояния like обычно употребляем в простой форме."}]}, {"id": "trip", "title": "Поездка в Рим", "theme": "Past Simple · went, stayed, did", "source": "Essential §§ 11–12, 24 · Grammar § 5, Appendix 1 · Supplementary № 11–17", "rule": "Для завершённого события в прошлом используем Past Simple. У неправильных глаголов особая форма, например go → went. После did и didn’t используем исходную форму глагола.", "script": "Two years ago, I went to Rome with two friends. We stayed for five days in a flat near the station. On our second day, we took a train to the coast. We didn't swim because it was too cold, but we had lunch by the sea. On our last evening, we found a small restaurant and ate there before going back to the flat.", "grammar": [{"prompt": "We ___ to Rome two years ago. (go)", "answers": ["went"], "ru": "Мы ездили в Рим два года назад.", "why": "Прошедшая форма go — went."}, {"prompt": "Did you ___ for a week? (stay)", "answers": ["stay"], "ru": "Вы остались на неделю?", "why": "После did нужна исходная форма stay."}, {"prompt": "We ___ in the sea. (not swim)", "answers": ["did not swim", "didn't swim"], "ru": "Мы не купались в море.", "why": "После didn’t используется swim."}], "questions": [{"prompt": "How many friends travelled with the speaker?", "answers": ["Two.", "2", "two friends", "with two friends"], "ru": "Двое.", "why": "Всего путешественников трое, друзей рассказчика двое."}, {"prompt": "How long did they stay?", "answers": ["For five days.", "five days", "5 days", "for 5 days", "They stayed for five days"], "ru": "На пять дней.", "why": "Рассказчик говорит о длительности всей поездки."}, {"prompt": "Why didn’t they swim?", "answers": ["Because it was too cold.", "it was too cold", "it was cold", "too cold", "because it was cold", "cold"], "ru": "Потому что было слишком холодно.", "why": "Слушай причину после because."}], "speak": "Расскажи о поездке в трёх предложениях. Упомяни место, компанию и длительность.", "model": "I went to Italy two years ago. I travelled with two friends. We stayed in Rome for five days.", "review": false, "extra": [{"prompt": "We ___ the train at six yesterday. (take)", "answers": ["took"], "ru": "Вчера мы сели на поезд в шесть.", "why": "Прошедшая форма take — took."}, {"prompt": "Did you ___ the museum last weekend? (visit)", "answers": ["visit"], "ru": "Ты ходил в музей в прошлые выходные?", "why": "После did используем visit."}, {"prompt": "I ___ my friend last night. (not see)", "answers": ["did not see", "didn't see"], "ru": "Я не видел друга вчера вечером.", "why": "После didn’t используется see."}]}, {"id": "interruption", "title": "Когда зазвонил телефон", "theme": "Past Continuous и Past Simple", "source": "Essential §§ 13–14 · Grammar §§ 5–6 · Supplementary № 11–17", "rule": "Was/were + -ing показывает действие, которое уже шло в тот момент. Past Simple подходит для отдельного события внутри этой ситуации.", "script": "Yesterday evening, I was making dinner when my phone rang. My sister was calling from the train station. She had the wrong address for our new flat. While I was explaining how to get here, my son turned off the oven. Half an hour later, my sister arrived with bread and cheese. We ate together in the kitchen.", "grammar": [{"prompt": "I ___ dinner when the phone rang. (make)", "answers": ["was making"], "ru": "Я готовил ужин, когда зазвонил телефон.", "why": "Готовка уже шла к моменту звонка."}, {"prompt": "While we were talking, my son ___ off the oven. (turn)", "answers": ["turned"], "ru": "Пока мы разговаривали, мой сын выключил духовку.", "why": "Выключение духовки — отдельное завершённое событие."}, {"prompt": "They ___ for the bus when it started to rain. (wait)", "answers": ["were waiting"], "ru": "Они ждали автобус, когда пошёл дождь.", "why": "Ожидание уже шло, с they нужен were."}], "questions": [{"prompt": "Where was the sister calling from?", "answers": ["From the train station.", "the train station", "train station", "from the station", "the station", "station"], "ru": "С вокзала.", "why": "Она звонила, чтобы уточнить адрес."}, {"prompt": "Who turned off the oven?", "answers": ["The speaker’s son.", "my son", "his son", "her son", "their son", "the son"], "ru": "Сын рассказчика.", "why": "В записи сказано my son."}, {"prompt": "What food did the sister bring?", "answers": ["Bread and cheese.", "cheese and bread", "some bread and cheese", "She brought bread and cheese"], "ru": "Хлеб и сыр.", "why": "В записи названы два продукта."}], "speak": "Расскажи, что ты делал вчера, когда тебя кто-то отвлёк.", "model": "I was getting ready for work when a friend called.", "review": false, "extra": [{"prompt": "We ___ home when it started to snow. (drive: действие уже шло)", "answers": ["were driving"], "ru": "Мы ехали домой, когда пошёл снег.", "why": "Используем were + driving."}, {"prompt": "While I was reading, the lights ___ out. (go)", "answers": ["went"], "ru": "Пока я читал, свет погас.", "why": "Отдельное событие, go → went."}, {"prompt": "Mila ___ when I opened the door. (sleep: действие уже шло)", "answers": ["was sleeping"], "ru": "Мила спала, когда я открыл дверь.", "why": "Используем was + sleeping."}]}, {"id": "experience", "title": "Опыт и конкретная дата", "theme": "Present Perfect и Past Simple", "source": "Essential §§ 15–17, 20 · Grammar §§ 7–8, 13–14 · Supplementary № 37–42", "rule": "Для опыта к настоящему моменту используем have/has + третью форму. Если указываем, когда случилось завершённое событие, например last May, используем Past Simple.", "script": "I've visited Italy three times. On my first trip, I went to Rome with friends. Last May, I spent a weekend in Bologna. I've never been to Venice, but I'd like to go there next spring. My brother has already booked his flight. He booked it on Tuesday, before he told me about his plans.", "grammar": [{"prompt": "I ___ Italy three times so far. (visit)", "answers": ["have visited", "'ve visited"], "ru": "Я уже трижды побывал в Италии.", "why": "So far обозначает период до настоящего момента."}, {"prompt": "I ___ a weekend in Bologna last May. (spend)", "answers": ["spent"], "ru": "В прошлом мае я провёл выходные в Болонье.", "why": "Last May задаёт завершённый период в прошлом."}, {"prompt": "My brother ___ his flight on Tuesday. (book)", "answers": ["booked"], "ru": "Мой брат забронировал рейс во вторник.", "why": "Здесь назван конкретный момент в прошлом."}], "questions": [{"prompt": "How many times has the speaker visited Italy?", "answers": ["Three times.", "three", "3", "3 times", "I’ve visited Italy three times"], "ru": "Три раза.", "why": "Число звучит в начале записи."}, {"prompt": "Which city has the speaker never been to?", "answers": ["Venice.", "I’ve never been to Venice", "The speaker has never been to Venice"], "ru": "Венеция.", "why": "Рим и Болонью рассказчик уже посещал."}, {"prompt": "When did the brother book his flight?", "answers": ["On Tuesday.", "Tuesday", "He booked it on Tuesday"], "ru": "Во вторник.", "why": "Next spring — планируемое время поездки."}], "speak": "Скажи, где тебе уже доводилось бывать. Затем уточни, когда состоялась одна из поездок.", "model": "I’ve been to Rome. I went there two years ago.", "review": false, "extra": [{"prompt": "She ___ never ___ a flight online. (book: напиши все три слова)", "answers": ["has never booked"], "ru": "Она никогда не бронировала рейс онлайн.", "why": "Об опыте говорим через has + booked, never ставим между ними."}, {"prompt": "We ___ in Rome in 2024. (arrive)", "answers": ["arrived"], "ru": "Мы приехали в Рим в 2024 году.", "why": "Указан завершённый момент в прошлом."}, {"prompt": "I ___ this film twice so far. (see)", "answers": ["have seen"], "ru": "Я уже дважды видел этот фильм.", "why": "So far указывает на опыт к этому моменту."}]}, {"id": "since", "title": "С какого момента?", "theme": "Present Perfect · for и since", "source": "Essential §§ 18–19 · Grammar §§ 11–12 · Supplementary № 23–28", "rule": "For обозначает длительность, since — начальную точку. Если состояние началось в прошлом и продолжается сейчас, обычно нужен Present Perfect.", "script": "I've worked at this clinic since twenty eighteen. My colleague Anna has been here for three years. We moved to this building in March, and we've had a larger room since then. Anna has known the receptionist for more than ten years. They first met at university, long before they started working together.", "grammar": [{"prompt": "I’ve worked here ___ 2018. (for / since)", "answers": ["since"], "ru": "Я работаю здесь с 2018 года.", "why": "2018 — начальная точка."}, {"prompt": "Anna has worked here ___ three years. (for / since)", "answers": ["for"], "ru": "Анна работает здесь три года.", "why": "Three years — длительность."}, {"prompt": "She ___ him since university. (know)", "answers": ["has known", "'s known"], "ru": "Она знает его со времён университета.", "why": "Состояние продолжается, а know обычно употребляется в простой форме."}], "questions": [{"prompt": "When did the speaker start working at the clinic?", "answers": ["In 2018.", "2018", "since 2018", "twenty eighteen", "in twenty eighteen"], "ru": "В 2018 году.", "why": "Это год начала работы, а не переезда."}, {"prompt": "How long has Anna worked at the clinic?", "answers": ["For three years.", "three years", "3 years", "for 3 years", "She has worked there for three years"], "ru": "Три года.", "why": "Это стаж Анны в клинике."}, {"prompt": "Where did Anna first meet the receptionist?", "answers": ["At university.", "university", "at the university", "in university", "in college", "at college"], "ru": "В университете.", "why": "Они познакомились задолго до совместной работы."}], "speak": "Скажи, сколько лет ты работаешь по специальности и с какого года живёшь в своём городе.", "model": "I’ve worked in rehabilitation for ten years. I’ve lived here since 2016.", "review": false, "extra": [{"prompt": "We’ve lived here ___ five years. (for / since)", "answers": ["for"], "ru": "Мы живём здесь пять лет.", "why": "Five years — длительность."}, {"prompt": "I’ve been at home ___ eight this morning. (for / since)", "answers": ["since"], "ru": "Я дома с восьми утра.", "why": "Eight — начальная точка."}, {"prompt": "They ___ each other since school. (know)", "answers": ["have known", "'ve known"], "ru": "Они знают друг друга со школы.", "why": "Состояние продолжается до сих пор."}]}, {"id": "plans", "title": "Встречи и планы", "theme": "Present Continuous и be going to", "source": "Essential §§ 25–26 · Grammar §§ 19–20 · Supplementary № 59–63", "rule": "Для будущей договорённости удобно использовать Present Continuous. Для намерения подходит be going to + глагол. В разговоре эти формы иногда допускают оба варианта, но подчёркивают разные детали.", "script": "I'm meeting a colleague at ten on Saturday. We've booked a table at a café near the station. After lunch, I'm going to look for a birthday present for my daughter, although I haven't chosen a shop yet. In the evening, we're having dinner at my sister's place. She's going to make a cake for us.", "grammar": [{"prompt": "We ___ at ten tomorrow. Use the present continuous. (meet)", "answers": ["are meeting", "'re meeting"], "ru": "Мы встречаемся завтра в десять.", "why": "В упражнении нужна форма are + meeting."}, {"prompt": "I’m going to ___ for a present. (look)", "answers": ["look"], "ru": "Я собираюсь поискать подарок.", "why": "После going to нужна исходная форма."}, {"prompt": "My sister ___ make a cake. Use going to.", "answers": ["is going to", "'s going to"], "ru": "Моя сестра собирается испечь торт.", "why": "My sister требует is перед going to."}], "questions": [{"prompt": "When is the speaker meeting the colleague?", "answers": ["At ten on Saturday.", "Saturday at ten", "at 10 on Saturday", "Saturday at 10", "10 on Saturday", "Saturday at ten am"], "ru": "В субботу в десять.", "why": "Названы день и время."}, {"prompt": "Who is the present for?", "answers": ["The speaker’s daughter.", "my daughter", "for my daughter", "their daughter", "the daughter", "his daughter", "her daughter"], "ru": "Для дочери рассказчика.", "why": "Торт и подарок упоминаются отдельно."}, {"prompt": "Where are they having dinner?", "answers": ["At the speaker’s sister’s place.", "at my sister’s place", "at my sister’s", "at their sister’s place", "at the sister’s house", "at the sister’s place", "at his sister’s place", "at her sister’s place"], "ru": "Дома у сестры рассказчика.", "why": "Кафе у станции относится к утренней встрече."}], "speak": "Назови одну договорённость на выходные и одно намерение.", "model": "I’m meeting a friend on Saturday. I’m going to finish a presentation on Sunday.", "review": false, "extra": [{"prompt": "We ___ lunch together tomorrow. Use the present continuous. (have)", "answers": ["are having", "'re having"], "ru": "Завтра мы обедаем вместе.", "why": "Договорённость, are + having."}, {"prompt": "Tom is going to ___ his sister. (call)", "answers": ["call"], "ru": "Том собирается позвонить сестре.", "why": "После going to используется call."}, {"prompt": "I ___ buy some fruit. Use going to.", "answers": ["am going to", "'m going to"], "ru": "Я собираюсь купить фруктов.", "why": "После I нужна форма am."}]}, {"id": "questions", "title": "Уточняем детали", "theme": "Вопросы с do, did, be", "source": "Essential §§ 7, 12, 44–46 · Grammar §§ 49–50 · Supplementary № 116–120", "rule": "В обычном вопросе вспомогательный глагол предшествует подлежащему. После did глагол идёт в исходной форме. Если who само подлежащее, do обычно не нужно.", "script": "Nina called the clinic on Monday. She wanted to find out what time her appointment was and who would see her. The receptionist told her that the appointment was at eleven on Thursday. A therapist called Alex would meet her in room five. Nina also asked where she could park. The receptionist suggested using the car park behind the building.", "grammar": [{"prompt": "What time ___ the appointment start yesterday? (вспомогательный глагол)", "answers": ["did"], "ru": "Во сколько вчера начался приём?", "why": "Вопрос о прошлом с глаголом start требует did."}, {"prompt": "Who ___ you yesterday? (call: кто позвонил?)", "answers": ["called"], "ru": "Кто позвонил тебе вчера?", "why": "Who здесь подлежащее, поэтому ставим сразу called."}, {"prompt": "Where ___ they waiting now? (be)", "answers": ["are"], "ru": "Где они сейчас ждут?", "why": "В вопросе с Present Continuous ставим are перед they."}], "questions": [{"prompt": "When was Nina’s appointment?", "answers": ["At eleven on Thursday.", "Thursday at eleven", "Thursday at 11", "at 11 on Thursday", "Thursday at eleven am", "Thursday at 11 am"], "ru": "В четверг в одиннадцать.", "why": "В понедельник Нина позвонила."}, {"prompt": "Who was going to see her?", "answers": ["Alex.", "the therapist Alex", "a therapist called Alex", "a therapist named Alex"], "ru": "Алекс.", "why": "Это имя терапевта."}, {"prompt": "Where was the car park?", "answers": ["Behind the building.", "behind the clinic", "It was behind the building"], "ru": "За зданием.", "why": "Место названо в последней фразе."}], "speak": "Задай три вопроса перед встречей: когда она, кто придёт и где можно припарковаться.", "model": "What time is the meeting? Who is coming? Where can I park?", "review": false, "extra": [{"prompt": "What time ___ she finish work on Mondays? (вспомогательный глагол)", "answers": ["does"], "ru": "Во сколько она заканчивает работу по понедельникам?", "why": "Present Simple с she, поэтому does."}, {"prompt": "Who ___ the window yesterday? (open: кто открыл?)", "answers": ["opened"], "ru": "Кто вчера открыл окно?", "why": "Who — подлежащее, дополнительный did не нужен."}, {"prompt": "Where ___ he staying this week? (be)", "answers": ["is"], "ru": "Где он остановился на этой неделе?", "why": "В Present Continuous ставим is перед he."}]}, {"id": "modal", "title": "Совет или обязанность?", "theme": "Should, have to, don’t have to", "source": "Essential §§ 31–33 · Grammar §§ 31–34 · Supplementary № 73–85", "rule": "Should выражает совет, have to — необходимость. Don’t have to означает «можно не делать», а mustn’t — «нельзя».", "script": "The workshop starts at nine. Everyone has to sign in at the front desk. You don't have to bring a laptop, because we'll provide paper copies. You should bring a bottle of water, especially if you plan to stay all day. Please remember that you mustn't take photos during the first session.", "grammar": [{"prompt": "You ___ bring a bottle of water. It’s a good idea. (should / mustn’t)", "answers": ["should"], "ru": "Стоит взять бутылку воды.", "why": "Здесь совет."}, {"prompt": "You ___ bring a laptop. It’s optional. (don’t have to / mustn’t)", "answers": ["don’t have to", "do not have to"], "ru": "Ноутбук можно не брать.", "why": "Отсутствие необходимости выражаем don’t have to."}, {"prompt": "You ___ take photos. The rules forbid it. (don’t have to / mustn’t)", "answers": ["mustn’t", "must not"], "ru": "Фотографировать нельзя.", "why": "Mustn’t выражает запрет."}], "questions": [{"prompt": "Where do participants have to sign in?", "answers": ["At the front desk.", "front desk", "the front desk", "reception", "at reception", "at the reception desk"], "ru": "На стойке регистрации.", "why": "В начале записи сказано sign in at the front desk."}, {"prompt": "What is it a good idea to bring?", "answers": ["A bottle of water.", "water", "some water", "a water bottle", "a bottle of water with you"], "ru": "Бутылку воды.", "why": "Совет вводится словом should."}, {"prompt": "What is forbidden during the first session?", "answers": ["Taking photos.", "photos", "photography", "taking pictures", "take photos", "take pictures", "You mustn’t take photos"], "ru": "Фотографировать.", "why": "Mustn’t указывает на запрет."}], "speak": "Скажи, что участники твоей встречи должны сделать и что им стоит взять.", "model": "You have to sign in at the front desk. You should bring something to write with.", "review": false, "extra": [{"prompt": "You ___ reserve a seat. It’s optional. (mustn’t / don’t have to)", "answers": ["don’t have to", "do not have to"], "ru": "Место можно не бронировать.", "why": "Это отсутствие обязанности."}, {"prompt": "You ___ enter this room. It’s forbidden. (mustn’t / don’t have to)", "answers": ["mustn’t", "must not"], "ru": "Входить в эту комнату нельзя.", "why": "Mustn’t выражает запрет."}, {"prompt": "You ___ take a break. It might help. (should / mustn’t)", "answers": ["should"], "ru": "Тебе стоит сделать перерыв. Возможно, поможет.", "why": "Should выражает совет."}]}, {"id": "articles", "title": "Кто-то новый и уже знакомое", "theme": "A, an и the", "source": "Essential §§ 65, 69–70 · Grammar §§ 71–73 · Supplementary № 149–154", "rule": "С исчисляемым предметом в единственном числе используем a/an, если вводим его как один из возможных. The указывает, что собеседник может определить, о каком предмете речь. An ставим перед гласным звуком.", "script": "I found a notebook on a chair outside the meeting room. The notebook had a phone number on the first page. I called the number and spoke to a woman named Laura. The notebook belonged to her son. An hour later, she came to the building and picked it up from the front desk.", "grammar": [{"prompt": "I found ___ notebook outside. (a / an / the: впервые упоминаем один блокнот)", "answers": ["a"], "ru": "Я нашёл снаружи блокнот.", "why": "Notebook впервые вводится в разговор и начинается с согласного звука."}, {"prompt": "I found a notebook. ___ notebook was wet. (a / an / the)", "answers": ["the"], "ru": "Я нашёл блокнот. Этот блокнот был мокрым.", "why": "Блокнот уже известен."}, {"prompt": "She came back ___ hour later. (a / an / the)", "answers": ["an"], "ru": "Она вернулась через час.", "why": "Hour начинается с гласного звука, поскольку h не произносится."}], "questions": [{"prompt": "What was on the first page?", "answers": ["A phone number.", "a telephone number", "phone number", "the phone number"], "ru": "Номер телефона.", "why": "Рассказчик воспользовался этим номером."}, {"prompt": "Who did the notebook belong to?", "answers": ["Laura’s son.", "her son", "to Laura’s son", "to her son", "it belonged to her son"], "ru": "Сыну Лоры.", "why": "Лора ответила на звонок."}, {"prompt": "Where did Laura pick up the notebook?", "answers": ["From the front desk.", "at the front desk", "the front desk", "reception", "from reception", "at reception"], "ru": "На стойке регистрации.", "why": "Там блокнот ждал Лору."}], "speak": "Расскажи, как ты нашёл какой-то предмет. Упомяни предмет дважды, используя подходящие артикли.", "model": "I found a key near the door. The key belonged to my colleague.", "review": false, "extra": [{"prompt": "I need ___ umbrella. (a / an / the: любой зонт)", "answers": ["an"], "ru": "Мне нужен зонт.", "why": "Umbrella начинается с гласного звука."}, {"prompt": "We saw a dog. ___ dog followed us home. (a / an / the)", "answers": ["the"], "ru": "Мы увидели собаку. Эта собака пошла за нами домой.", "why": "Уже известно, о какой собаке речь."}, {"prompt": "She works at ___ clinic near here. (a / an / the: впервые упоминается)", "answers": ["a"], "ru": "Она работает в клинике неподалёку.", "why": "Впервые говорим об одной клинике, clinic начинается с согласного."}]}, {"id": "patterns", "title": "I enjoy doing, I want to do", "theme": "Глагол + -ing или to", "source": "Essential § 52 · Grammar §§ 53–54 · Supplementary № 132–137", "rule": "Enjoy, avoid и finish часто требуют форму на -ing. После decide, hope и want обычно используем to + глагол.", "script": "I enjoy going for a walk after work. This winter, I decided to try running with a friend. We hoped to run twice a week, but we usually manage one short run on Sundays. My friend suggested trying a different route through the park. I agreed to meet him near the main entrance next week.", "grammar": [{"prompt": "I enjoy ___ for a walk after work. (go)", "answers": ["going"], "ru": "Мне нравится гулять после работы.", "why": "После enjoy употребляем -ing."}, {"prompt": "We decided ___ a different route. (try)", "answers": ["to try"], "ru": "Мы решили попробовать другой маршрут.", "why": "Decide требует to + глагол."}, {"prompt": "She suggested ___ near the main entrance. (meet)", "answers": ["meeting"], "ru": "Она предложила встретиться у главного входа.", "why": "После suggest в этой конструкции используется -ing."}], "questions": [{"prompt": "What did the speaker decide to try this winter?", "answers": ["Running with a friend.", "running", "to try running", "to run with a friend", "run with a friend"], "ru": "Бегать с другом.", "why": "Прогулки после работы — привычка."}, {"prompt": "When do they usually run?", "answers": ["On Sundays.", "Sundays", "on Sunday", "Sunday", "every Sunday"], "ru": "По воскресеньям.", "why": "Дважды в неделю они только планировали бегать."}, {"prompt": "Where will they meet next week?", "answers": ["Near the main entrance.", "at the main entrance", "the main entrance", "by the main entrance"], "ru": "У главного входа.", "why": "Место встречи названо в последней фразе."}], "speak": "Скажи, что тебе нравится делать после работы и что ты решил попробовать.", "model": "I enjoy playing with my children after work. I’ve decided to try a new running route.", "review": false, "extra": [{"prompt": "She hopes ___ you soon. (see)", "answers": ["to see"], "ru": "Она надеется скоро тебя увидеть.", "why": "После hope употребляем to + глагол."}, {"prompt": "They finished ___ the report at noon. (write)", "answers": ["writing"], "ru": "Они закончили писать отчёт в полдень.", "why": "После finish употребляем -ing."}, {"prompt": "I want ___ earlier tomorrow. (start)", "answers": ["to start"], "ru": "Я хочу завтра начать пораньше.", "why": "После want здесь ставим to + глагол."}]}, {"id": "if", "title": "Что будем делать, если…", "theme": "Первое условное", "source": "Essential § 99 · Grammar §§ 25, 38 · Supplementary № 88–93", "rule": "В обычном условии о будущем после if используем Present Simple. В главной части часто стоит will + глагол. Например, If the bus is late, I’ll call you.", "script": "We're planning a picnic for Saturday. If the weather is warm, we'll meet in the park at noon. If it rains, we'll have lunch at my place instead. Emma will bring sandwiches if she has time to make them. I'll buy some fruit on Friday. If I can't find any strawberries, I'll get apples.", "grammar": [{"prompt": "If it ___, we’ll stay inside. (rain)", "answers": ["rains"], "ru": "Если пойдёт дождь, мы останемся внутри.", "why": "В обычном if-условии о будущем используем Present Simple."}, {"prompt": "If I finish early, I ___ you. Use will. (call)", "answers": ["will call", "'ll call"], "ru": "Если освобожусь рано, я тебе позвоню.", "why": "Будущий результат выражен через will + call."}, {"prompt": "If Emma ___ time, she’ll make sandwiches. (have)", "answers": ["has"], "ru": "Если у Эммы будет время, она сделает бутерброды.", "why": "После if нужен Present Simple, для Emma — has."}], "questions": [{"prompt": "What time will they meet if it is warm?", "answers": ["At noon.", "noon", "at midday", "midday", "at 12", "12", "12 pm", "at 12 pm", "at twelve"], "ru": "В полдень.", "why": "Это время встречи в парке."}, {"prompt": "Where will they have lunch if it rains?", "answers": ["At the speaker’s place.", "at my place", "at my house", "at the speaker’s home", "at the speaker’s house", "at their place"], "ru": "Дома у рассказчика.", "why": "При дожде есть запасной вариант."}, {"prompt": "What will the speaker buy if there are no strawberries?", "answers": ["Apples.", "some apples", "I’ll get apples", "They’ll buy apples"], "ru": "Яблоки.", "why": "Это запасной вариант вместо клубники."}], "speak": "Объясни, что будешь делать, если на выходных будет хорошая погода, и какой у тебя запасной план.", "model": "If the weather is good, I’ll go running. If it rains, I’ll stay at home.", "review": false, "extra": [{"prompt": "If the train ___ late, we’ll take a taxi. (be)", "answers": ["is"], "ru": "Если поезд опоздает, мы поедем на такси.", "why": "После if используем Present Simple."}, {"prompt": "If I see her, I ___ her. Use will. (ask)", "answers": ["will ask", "'ll ask"], "ru": "Если увижу её, я её спрошу.", "why": "В главной части will + ask."}, {"prompt": "If you ___ time tomorrow, give me a call. (have)", "answers": ["have"], "ru": "Если завтра будет время, позвони мне.", "why": "В условии о будущем после if используем have."}]}, {"id": "review-a", "title": "Контроль 1", "theme": "Привычки, текущие действия и прошлое", "source": "Essential §§ 3–8, 11–14 · Grammar §§ 1–6 · Supplementary № 1–22", "rule": "Сначала пройди проверку. После ответа появится объяснение каждой формы.", "script": "I usually take the bus to work, but this week I'm walking because the road near the bus stop is closed. Yesterday, I was walking past a bakery when I saw my neighbour. She was buying breakfast before work. We spoke for a few minutes, and then she went to the station. Today, I'm taking a different route through the park.", "grammar": [{"prompt": "She usually ___ breakfast at home. (eat)", "answers": ["eats"], "ru": "Она обычно завтракает дома.", "why": "Обычное действие, с she добавляем -s."}, {"prompt": "I ___ to work this week because the road is closed. (walk: временная ситуация)", "answers": ["am walking", "'m walking"], "ru": "На этой неделе я хожу на работу пешком, потому что дорога перекрыта.", "why": "Временная ситуация, am + -ing."}, {"prompt": "I ___ past a bakery when I saw my neighbour. (walk: действие уже происходило)", "answers": ["was walking"], "ru": "Я шёл мимо пекарни, когда увидел соседку.", "why": "Действие уже происходило."}, {"prompt": "She ___ to the station after we spoke. (go)", "answers": ["went"], "ru": "После разговора она пошла на станцию.", "why": "Завершённое событие, прошедшая форма go — went."}], "questions": [{"prompt": "How does the speaker usually get to work?", "answers": ["By bus.", "bus", "the bus", "I take the bus", "takes the bus"], "ru": "На автобусе.", "why": "Пешком рассказчик ходит на этой неделе."}, {"prompt": "What was the neighbour buying?", "answers": ["Breakfast.", "her breakfast", "some breakfast"], "ru": "Завтрак.", "why": "Слушай фразу после She was buying."}, {"prompt": "Where is the speaker walking today?", "answers": ["Through the park.", "the park", "park", "in the park"], "ru": "Через парк.", "why": "Сегодня рассказчик выбрал другой маршрут."}], "speak": "Скажи, как ты обычно добираешься до работы и как добрался вчера.", "model": "I usually take the metro to work. Yesterday I walked.", "review": true, "extra": []}, {"id": "review-b", "title": "Контроль 2", "theme": "Опыт, длительность, планы и вопросы", "source": "Essential §§ 15–20, 25–26, 44–46 · Grammar §§ 7–14, 19–20, 49 · Supplementary № 37–42, 59–63, 116–120", "rule": "Сначала пройди проверку. После ответа появится объяснение каждой формы.", "script": "I've known my colleague Leo since we met at a course in twenty nineteen. We worked together briefly last summer. This Friday, we're meeting at a café at six. We're going to discuss an idea for a workshop. Leo has invited another colleague, but I haven't met her yet. She works at a clinic on the other side of town.", "grammar": [{"prompt": "I’ve known Leo ___ 2019. (for / since)", "answers": ["since"], "ru": "Я знаю Лео с 2019 года.", "why": "Указана начальная точка."}, {"prompt": "We ___ together last summer. (work)", "answers": ["worked"], "ru": "Мы работали вместе прошлым летом.", "why": "Last summer — завершённый период."}, {"prompt": "We ___ at six on Friday. Use the present continuous. (meet)", "answers": ["are meeting", "'re meeting"], "ru": "В пятницу мы встречаемся в шесть.", "why": "Договорённость о будущем, are + meeting."}, {"prompt": "Who ___ you invite yesterday? (вспомогательный глагол)", "answers": ["did"], "ru": "Кого ты пригласил вчера?", "why": "Who — дополнение, время вопроса выражаем через did."}], "questions": [{"prompt": "When did the speaker first meet Leo?", "answers": ["In 2019.", "2019", "twenty nineteen", "in twenty nineteen"], "ru": "В 2019 году.", "why": "Они познакомились на курсе."}, {"prompt": "What time are they meeting on Friday?", "answers": ["At six.", "six", "6", "at 6", "at six pm", "at 6 pm", "6 pm"], "ru": "В шесть.", "why": "День — пятница, требуется время."}, {"prompt": "What are they going to discuss?", "answers": ["An idea for a workshop.", "a workshop", "a workshop idea", "their workshop idea", "an idea for a training workshop"], "ru": "Идею для семинара.", "why": "Это цель встречи."}], "speak": "Скажи, с какого года ты знаешь знакомого, и задай вопрос о предстоящей встрече.", "model": "I’ve known Alex since 2020. What time are we meeting on Friday?", "review": true, "extra": []}, {"id": "review-c", "title": "Контроль 3", "theme": "Правила, артикли, формы глагола и условия", "source": "Essential §§ 31–33, 52, 65, 69, 99 · Grammar §§ 31–34, 38, 53–54, 72 · Supplementary № 73–85, 88–93, 132–137, 149–154", "rule": "Сначала пройди проверку. После ответа появится объяснение каждой формы.", "script": "Our group is visiting a small museum on Sunday. The museum opens at ten. You don't have to book a ticket, but you should arrive early if you want to join the tour. I enjoy taking photos, so I'm bringing my camera. If it rains after the tour, we'll have lunch inside the museum café. If it's dry, we'll eat in the garden.", "grammar": [{"prompt": "You ___ bring a ticket. It’s optional. (mustn’t / don’t have to)", "answers": ["don’t have to", "do not have to"], "ru": "Билет можно не приносить.", "why": "Отсутствие обязанности, don’t have to."}, {"prompt": "We visited a museum. ___ museum had a garden. (a / an / the)", "answers": ["the"], "ru": "Мы сходили в музей. У этого музея был сад.", "why": "Музей уже известен."}, {"prompt": "I enjoy ___ photos. (take)", "answers": ["taking"], "ru": "Мне нравится фотографировать.", "why": "После enjoy используется -ing."}, {"prompt": "If it ___, we’ll eat inside. (rain)", "answers": ["rains"], "ru": "Если пойдёт дождь, мы поедим в помещении.", "why": "После if для обычного будущего условия ставим Present Simple."}], "questions": [{"prompt": "When does the museum open?", "answers": ["At ten.", "ten", "10", "at 10", "at 10 am", "10 am"], "ru": "В десять.", "why": "Вопрос о времени открытия."}, {"prompt": "Why should you arrive early?", "answers": ["To join the tour.", "for the tour", "if you want to join the tour", "because I want to join the tour"], "ru": "Чтобы попасть на экскурсию.", "why": "Бронь билетов не требуется."}, {"prompt": "Where will they eat if the weather is dry?", "answers": ["In the garden.", "the garden", "garden", "outside in the garden", "They’ll eat in the garden"], "ru": "В саду.", "why": "Кафе — запасной вариант на случай дождя."}], "speak": "Пригласи друга на прогулку и объясни, что вы будете делать в случае дождя.", "model": "Would you like to go for a walk on Sunday? If it rains, we’ll go to the museum.", "review": true, "extra": []}]</script>
+<script src="./course-data.js"></script>
 <script>
 'use strict';
-const course = JSON.parse(document.querySelector('#course-data').textContent);
+const {lessons:course, blocks} = courseData;
 const lessonMap = new Map(course.map(lesson => [lesson.id, lesson]));
-const regular = course.filter(lesson => !lesson.review);
+const regular = course.filter(lesson => !lesson.review && !lesson.archived);
 const reviews = course.filter(lesson => lesson.review);
 const main = document.querySelector('#main');
 const fileInput = document.querySelector('#import');
 const key = 'english-daily-murphy-v1';
-const stageNames = ['Грамматика', 'Аудирование', 'Устный ответ'];
+const stageNames = ['Грамматика', 'Аудирование'];
 let storageError = false;
 let notice = '';
 let page = 'home';
 let result = null;
-let utterance;
+let speech = [];
 let speechSpeed = 1;
 let state = {version:1, history:[], drafts:{}, active:null};
 try {
@@ -59,14 +59,14 @@ function validate(data) {
   const drafts = {};
   for (const [id, lesson] of lessonMap) {
     const d = data.drafts[id];
-    if (!d || ![0,1,2].includes(d.stage) || typeof d.repeat !== 'boolean') continue;
+    if (lesson.archived || !d || ![0,1,2].includes(d.stage) || typeof d.repeat !== 'boolean') continue;
     const sizes = [d.repeat && lesson.extra.length ? lesson.extra.length : lesson.grammar.length, lesson.questions.length];
     const answers = sizes.map((n,i) => Array.from({length:n}, (_,j) => {
       const value = d.answers?.[i]?.[j];
       return typeof value === 'string' ? value.slice(0,300) : '';
     }));
     const checked = sizes.map((_,i) => d.checked?.[i] === true && answers[i].every(v => v.trim()));
-    const stage = checked[0] ? (checked[1] ? d.stage : Math.min(d.stage,1)) : 0;
+    const stage = checked[0] && d.stage > 0 ? 1 : 0;
     drafts[id] = {stage, repeat:d.repeat, answers, checked, heard:d.heard === true};
   }
   return {version:1, history, drafts, active:Object.hasOwn(drafts,data.active) ? data.active : null};
@@ -87,23 +87,41 @@ function correct(question,value) {
 function entries(id) { return state.history.filter(row => row.id === id); }
 function rate(row) {
   const lesson = lessonMap.get(row.id);
-  return (row.g + row.l) / (lesson.grammar.length + lesson.questions.length);
+  const grammar = row.repeat && lesson.extra?.length ? lesson.extra : lesson.grammar;
+  return (row.g + row.l) / (grammar.length + lesson.questions.length);
 }
-function recommend() {
+
+function recommend(now = Date.now()) {
   if (state.active && state.drafts[state.active]) return {id:state.active,label:'Продолжить урок'};
-  for (let block=0; block<reviews.length; block++) {
-    const group=regular.slice(block*4,block*4+4);
-    const next=group.find(lesson => !entries(lesson.id).length);
-    if (!next && !entries(reviews[block].id).length) return {id:reviews[block].id,label:'Пройти контроль'};
-    const weak=group.find(lesson => {
-      const runs=entries(lesson.id);
-      return runs.length === 1 && rate(runs[0]) < .67;
-    });
-    if (weak) return {id:weak.id,label:'Закрепить тему',repeat:true};
-    if (next) return {id:next.id,label:'Начать урок'};
+  const completed = new Set(state.history.map(row => row.id));
+  const nextBlock = blocks.find(block => !completed.has(block.review) || block.lessons.some(id => !completed.has(id)));
+  const nextId = nextBlock?.lessons.find(id => !completed.has(id));
+  if (nextBlock && !nextId) return {id:nextBlock.review,label:'Пройти контроль'};
+
+  const initialAttempts = state.history.filter(row => !row.repeat && !lessonMap.get(row.id).archived);
+  const due = regular.flatMap(lesson => {
+    const attempts = entries(lesson.id);
+    const last = attempts.at(-1);
+    if (!last) return [];
+    let streak = 0;
+    for (const attempt of [...attempts].reverse()) {
+      if (rate(attempt) < .67) break;
+      streak++;
+    }
+    const lastTime = Date.parse(last.date);
+    const days = (now - lastTime) / 86400000;
+    const since = new Set(initialAttempts.filter(row => row.id !== lesson.id && Date.parse(row.date) > lastTime).map(row => row.id)).size;
+    const afterDays = [1,2,5,10,20,40][Math.min(streak,5)];
+    const afterLessons = [1,3,6,10,16,24][Math.min(streak,5)];
+    const priority = Math.max(days / afterDays, since / afterLessons);
+    return priority >= 1 ? [{id:lesson.id,priority,lastTime}] : [];
+  }).sort((a,b) => b.priority - a.priority || a.lastTime - b.lastTime);
+
+  if (due.length && (!nextId || !state.history.at(-1)?.repeat)) {
+    return {id:due[0].id,label:'Повторить прошлый урок',repeat:true};
   }
-  const weakest = [...regular].sort((a,b) => rate(entries(a.id).at(-1))-rate(entries(b.id).at(-1)))[0];
-  return {id:weakest.id,label:'Повторить тему',repeat:true};
+  if (nextId) return {id:nextId,label:'Начать урок'};
+  return null;
 }
 function badge() {
   return storageError ? '<p class="notice bad">Браузер заблокировал сохранение. До закрытия страницы скачай резервную копию в разделе «Прогресс».</p>' : '';
@@ -111,9 +129,11 @@ function badge() {
 function intro(title,hint='') {
   return `<div class="page-head"><h1 tabindex="-1">${title}</h1>${hint ? `<p class="muted">${hint}</p>` : ''}</div>`;
 }
+
 function stopSpeech() {
-  if (utterance && 'speechSynthesis' in window) speechSynthesis.cancel();
-  utterance = null;
+  if (!speech.length) return;
+  speech = [];
+  window.speechSynthesis?.cancel();
 }
 function render(focus=false) {
   stopSpeech();
@@ -129,28 +149,31 @@ function render(focus=false) {
     window.scrollTo(0,0);
   }
 }
+
 function homeView() {
   const next = recommend();
-  const lesson = lessonMap.get(next.id);
+  const lesson = next && lessonMap.get(next.id);
   const done = regular.filter(l => entries(l.id).length).length;
   const checks = reviews.filter(l => entries(l.id).length).length;
   const last = state.history.at(-1);
-  return `<section class="hero"><p class="eyebrow">Следующее занятие · 5–10 минут</p><h1 tabindex="-1">${lesson.title}</h1>
-    <p>${lesson.theme}</p><button class="primary" data-start="${lesson.id}" data-repeat="${!!next.repeat}">${next.label}</button></section>
-    <div class="metrics"><div class="metric"><strong>${done} / 12</strong><small>Уроки</small></div>
-    <div class="metric"><strong>${checks} / 3</strong><small>Контрольные</small></div>
-    <div class="metric"><strong>${last ? last.l+' / 3' : '—'}</strong><small>Последнее аудирование</small></div></div>
-    <section class="stack"><h2>Как проходит урок</h2><p class="muted">Заполни пропуски, послушай короткую историю и ответь на три вопроса по-английски. В конце ответь вслух и сравни свой ответ с примером.</p></section>`;
+  return `<section class="hero"><p class="eyebrow">Следующее занятие · 5–10 минут</p>
+    <h1 tabindex="-1">${lesson ? lesson.title : 'Курс пройден'}</h1>
+    ${next ? `<p>${lesson.theme}</p><button class="primary" data-start="${lesson.id}" data-repeat="${!!next.repeat}">${next.label}</button>`
+      : '<p>Здесь появится урок, когда придёт время повторить тему.</p><button class="primary" data-page="course">Выбрать урок</button>'}</section>
+    <div class="metrics"><div class="metric"><strong>${done} / ${regular.length}</strong><small>Уроки</small></div>
+    <div class="metric"><strong>${checks} / ${reviews.length}</strong><small>Контрольные</small></div>
+    <div class="metric"><strong>${last ? last.l+' / '+lessonMap.get(last.id).questions.length : '—'}</strong><small>Последнее аудирование</small></div></div>
+    <section class="stack"><h2>Как проходит урок</h2><p class="muted">Сначала грамматика, затем аудирование. После четырёх тем — контроль. На главной периодически появляется ранее пройденный урок для повторения.</p></section>`;
 }
 function courseView() {
-  const groups = ['Настоящее и прошедшее','Опыт, планы и вопросы','Грамматика в разговоре'];
-  return intro('Уроки','12 коротких уроков и контроль после каждого блока из четырёх тем.') + groups.map((group,i) =>
-    `<section class="section stack"><h2>${group}</h2>${[...regular.slice(i*4,i*4+4),reviews[i]].map(lesson => {
-      const last = entries(lesson.id).at(-1);
-      const draft = state.drafts[lesson.id];
+  return intro('Уроки',regular.length+' уроков по порядку. После каждых четырёх тем — контроль.') + blocks.map(block =>
+    `<section class="section stack"><h2>${block.title}</h2>${[...block.lessons,block.review].map(id => {
+      const lesson = lessonMap.get(id);
+      const last = entries(id).at(-1);
+      const draft = state.drafts[id];
       return `<div class="row"><div><h3>${lesson.title}</h3><small>${lesson.theme}${last ? ' · '+Math.round(rate(last)*100)+'%' : ''}</small></div>
-      <button data-start="${lesson.id}" data-repeat="${!!last}">${draft ? 'Продолжить' : last ? 'Повторить' : 'Открыть'}</button></div>`;
-    }).join('')}</section>`).join('') + `<details class="section panel"><summary>Учебники</summary><p>Essential — Raymond Murphy, <em>Essential Grammar in Use</em>, 4-е изд.</p><p>Grammar — Raymond Murphy, <em>English Grammar in Use</em>, 5-е изд.</p><p>Supplementary — Louise Hashemi и Raymond Murphy, <em>English Grammar in Use Supplementary Exercises</em>, издание к 5-й редакции.</p><p class="muted">Упражнения и аудиотексты написаны для тренажёра. В уроках указаны связанные разделы и номера упражнений.</p></details>`;
+      <button data-start="${id}" data-repeat="${!!last}">${draft ? 'Продолжить' : last ? 'Повторить' : 'Открыть'}</button></div>`;
+    }).join('')}</section>`).join('') + `<details class="section panel"><summary>Учебники</summary><p>Essential — Raymond Murphy, <em>Essential Grammar in Use</em>, 4-е изд.</p><p>Grammar — Raymond Murphy, <em>English Grammar in Use</em>, 5-е изд.</p><p>Supplementary — Louise Hashemi и Raymond Murphy, <em>English Grammar in Use Supplementary Exercises</em>, издание к 5-й редакции.</p><p class="muted">Упражнения и диалоги написаны для тренажёра. Там, где приведены ссылки на разделы, они помогают найти соответствующую тему в учебнике.</p></details>`;
 }
 function statsView() {
   const date = new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeStyle:'short'});
@@ -165,10 +188,10 @@ function statsView() {
 }
 function start(id, repeat) {
   const lesson = lessonMap.get(id);
-  if (!lesson) return;
+  if (!lesson || lesson.archived) return;
   if (!state.drafts[id]) {
     const questions = repeat && lesson.extra.length ? lesson.extra : lesson.grammar;
-    state.drafts[id] = {stage:0,repeat:repeat && !!lesson.extra.length,answers:[questions.map(() => ''),lesson.questions.map(() => '')],checked:[false,false],heard:false};
+    state.drafts[id] = {stage:0,repeat,answers:[questions.map(() => ''),lesson.questions.map(() => '')],checked:[false,false],heard:false};
   }
   state.active = id;
   save();
@@ -181,73 +204,106 @@ function qView(question,i,answer,checked,stage) {
     <input id="q${i}" type="text" lang="en" maxlength="300" required autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(answer)}" ${checked ? 'readonly' : ''}>
     ${checked ? `<div class="feedback ${ok ? '' : 'bad'}"><p class="answer">${ok ? 'Зачтено' : stage === 1 ? 'Ответ не совпал с ключом' : 'Правильная форма'} · <span lang="en">${esc(question.answers[0])}</span></p><p>${esc(question.ru)}</p><p>${esc(question.why)}</p></div>` : ''}</div>`;
 }
+
+function grammarFor(lesson,draft) {
+  return draft.repeat && lesson.extra.length ? lesson.extra : lesson.grammar;
+}
+function transcript(lesson) {
+  const lines = lesson.turns || [lesson.script];
+  return `<div class="transcript" lang="en">${lines.map(line => `<p>${esc(line)}</p>`).join('')}</div>`;
+}
 function lessonView() {
   const lesson = lessonMap.get(state.active);
   const draft = state.drafts[lesson.id];
   const stage = draft.stage;
   const checked = draft.checked[stage];
-  const questions = stage === 0 ? (draft.repeat ? lesson.extra : lesson.grammar) : lesson.questions;
-  return `<article class="lesson"><div class="page-head"><p class="eyebrow">${stage+1} / 3 · ${stageNames[stage]}</p><h1 tabindex="-1">${lesson.title}</h1><p class="muted">${lesson.theme} · 5–10 минут</p></div>
+  const questions = stage === 0 ? grammarFor(lesson,draft) : lesson.questions;
+  const next = stage === 0 ? '<button class="primary" id="next-stage" type="button">К аудированию</button>'
+    : '<button class="primary" id="finish" type="button">Завершить урок</button>';
+  return `<article class="lesson"><div class="page-head"><p class="eyebrow">${stage+1} / ${stageNames.length} · ${stageNames[stage]}</p><h1 tabindex="-1">${lesson.title}</h1><p class="muted">${lesson.theme} · 5–10 минут</p></div>
   <div class="progress" aria-hidden="true">${stageNames.map((_,i) => `<span class="${i<=stage?'active':''}"></span>`).join('')}</div>
-  <div class="stack">${stage===0 ? `<div class="panel"><p>${lesson.rule}</p><p><small>${lesson.source}</small></p></div>` : ''}
-  ${stage===1 ? `<div class="panel"><h2>Послушай и ответь</h2><p class="muted">Прочитай вопросы. При первом прослушивании улови общий смысл, при втором проверь детали. Затем напечатай краткие ответы по-английски.</p><p class="muted"><small>Озвучивает локальный английский голос устройства.</small></p>
-    <div class="actions"><button id="speak-audio" type="button">Слушать</button><button id="stop-audio" type="button">Остановить</button><button id="speed" type="button">Скорость 1×</button></div><p id="audio-status" role="status"></p><details id="audio-fallback" hidden><summary>Читать вместо аудио</summary><p lang="en">${esc(lesson.script)}</p></details></div>` : ''}
-  ${stage<2 ? `<form id="questions" class="stack">${questions.map((q,i) => qView(q,i,draft.answers[stage][i],checked,stage)).join('')}
-    ${stage===1 && checked ? `<details class="panel"><summary>Текст записи</summary><p lang="en">${esc(lesson.script)}</p></details><p class="muted">Сравни свой ответ с образцом. Автопроверка принимает несколько формулировок, поэтому возможны верные ответы, которых нет в ключе.</p>` : ''}
-    <div class="actions">${checked ? '<button class="primary" id="next-stage" type="button">Дальше</button>' : '<button class="primary" type="submit">Проверить ответы</button>'}</div></form>` :
-    `<div class="panel stack"><p>${lesson.speak}</p><p class="muted">Ответь вслух в двух–трёх фразах. После сравнения с примером повтори свой ответ, добавив одну деталь.</p><details><summary>Посмотреть пример</summary><p lang="en">${lesson.model}</p></details></div>
-    <div class="actions"><button class="primary" id="finish" type="button">Завершить урок</button></div>`}
+  <div class="stack">${stage===0 ? `<div class="panel"><p>${lesson.rule}</p>${lesson.source ? `<p><small>${lesson.source}</small></p>` : ''}</div>` : ''}
+  ${stage===1 ? `<div class="panel stack"><h2>Послушай и ответь</h2><p class="muted">Сначала послушай в обычном темпе и улови смысл. При повторе проверь детали, затем ответь по-английски.</p>
+    <div class="actions"><button id="speak-audio" type="button">Слушать</button><button id="stop-audio" type="button">Остановить</button><button id="speed" type="button">Темп 1×</button></div>
+    <details class="audio-options"><summary>Произношение</summary><p><label for="accent">Акцент</label><select id="accent"><option value="auto">Авто</option><option value="en-GB">Британский</option><option value="en-US">Американский</option></select></p><p class="muted"><small>Качество звучания зависит от голосов, установленных на устройстве. Приложение выбирает улучшенные офлайн-голоса, когда они доступны.</small></p></details>
+    <p id="audio-status" role="status"></p><details id="audio-fallback" hidden><summary>Читать вместо аудио</summary>${transcript(lesson)}</details></div>` : ''}
+  <form id="questions" class="stack">${questions.map((q,i) => qView(q,i,draft.answers[stage][i],checked,stage)).join('')}
+    ${stage===1 && checked ? `<details class="panel"><summary>Текст записи</summary>${transcript(lesson)}</details><p class="muted">Сверь ответ с образцом. Проверка принимает несколько формулировок, поэтому возможны верные ответы, которых нет в ключе.</p>` : ''}
+    <div class="actions">${checked ? next : '<button class="primary" type="submit">Проверить ответы</button>'}</div></form>
   </div></article>`;
+}
+function rankVoice(voice) {
+  if (/premium|neural|natural/i.test(voice.name)) return 3;
+  if (/enhanced/i.test(voice.name)) return 2;
+  if (/compact|novelty|whisper|bells|boing|cellos|trinoids|zarvox|albert|bahh|good news|bad news|wobble|jester|organ|superstar|fred/i.test(voice.name)) return -1;
+  return 1;
+}
+function speakerVoices(voices,locale) {
+  const local = voices.filter(voice => voice.localService && /^en(?:[-_]|$)/i.test(voice.lang) && rankVoice(voice) > 0);
+  const same = local.filter(voice => voice.lang.replace('_','-').toLowerCase() === locale.toLowerCase());
+  const preferred = (same.length ? same : local).sort((a,b) => rankVoice(b)-rankVoice(a));
+  const primary = preferred[0];
+  const secondary = preferred.find(voice => voice.voiceURI !== primary?.voiceURI && voice.name.replace(/\s*\([^)]*\)/g,'') !== primary?.name.replace(/\s*\([^)]*\)/g,''));
+  return [primary,secondary || primary];
+}
+function bindAudio(lesson,draft) {
+  const status = document.querySelector('#audio-status');
+  const speak = document.querySelector('#speak-audio');
+  const speed = document.querySelector('#speed');
+  const accent = document.querySelector('#accent');
+  const fallback = document.querySelector('#audio-fallback');
+  const markPlaying = () => { draft.heard = true; save(); };
+  const failed = message => {
+    stopSpeech();
+    status.textContent = message;
+    fallback.hidden = false;
+  };
+  speechSpeed = 1;
+  speak.onclick = () => {
+    stopSpeech();
+    const engine = window.speechSynthesis;
+    const locale = accent.value === 'auto' ? (regular.indexOf(lesson) % 2 === 0 ? 'en-GB' : 'en-US') : accent.value;
+    const voices = speakerVoices(engine?.getVoices() || [],locale);
+    if (!voices[0]) {
+      failed('Английский офлайн-голос недоступен. Можно открыть текст и продолжить.');
+      return;
+    }
+    const turns = lesson.turns || [lesson.script];
+    const cue = turns.map((line,i) => {
+      const utterance = new SpeechSynthesisUtterance(line);
+      utterance.voice = voices[i % 2];
+      utterance.lang = utterance.voice.lang;
+      utterance.rate = speechSpeed * (i % 2 ? .98 : 1);
+      if (voices[0] === voices[1] && i % 2) utterance.pitch = .92;
+      utterance.onstart = () => { if (speech === cue) { status.textContent = ''; markPlaying(); } };
+      utterance.onerror = event => {
+        if (speech === cue && !['canceled','interrupted'].includes(event.error)) {
+          failed('Не удалось воспроизвести диалог. Можно открыть текст и продолжить.');
+        }
+      };
+      if (i === turns.length-1) utterance.onend = () => { if (speech === cue) speech = []; };
+      return utterance;
+    });
+    status.textContent = 'Запускаю озвучку…';
+    speech = cue;
+    for (const utterance of cue) engine.speak(utterance);
+  };
+  document.querySelector('#stop-audio').onclick = () => { stopSpeech(); status.textContent = ''; };
+  fallback.ontoggle = () => { if (fallback.open) markPlaying(); };
+  const restart = () => { if (speech.length) speak.click(); };
+  speed.onclick = () => {
+    speechSpeed = speechSpeed === 1 ? .8 : 1;
+    speed.textContent = speechSpeed === 1 ? 'Темп 1×' : 'Темп 0,8×';
+    restart();
+  };
+  accent.onchange = restart;
 }
 function bindLesson() {
   const lesson = lessonMap.get(state.active);
   const draft = state.drafts[lesson.id];
   const stage = draft.stage;
   const form = document.querySelector('#questions');
-  const speed = document.querySelector('#speed');
-  if (speed) {
-    const status = document.querySelector('#audio-status');
-    speechSpeed = 1;
-    const markPlaying = () => { draft.heard = true; save(); };
-    const speak = document.querySelector('#speak-audio');
-    const engine = window.speechSynthesis;
-    const voices = () => engine?.getVoices().filter(v => v.localService && /^en(?:[-_]|$)/i.test(v.lang)) || [];
-    if (engine && !voices().length) engine.getVoices();
-    speak.onclick = () => {
-      const available = voices();
-      const locale = regular.indexOf(lesson) % 2 === 0 ? 'en-GB' : 'en-US';
-      const voice = available.find(v => v.lang.replace('_','-') === locale) || available[0];
-      if (!voice) {
-        const transcript = document.querySelector('#audio-fallback');
-        transcript.hidden = false;
-        status.textContent = 'Английский офлайн-голос недоступен. Можно открыть текст записи и продолжить урок.';
-        return;
-      }
-      stopSpeech();
-      utterance = new SpeechSynthesisUtterance(lesson.script);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      utterance.rate = speechSpeed;
-      utterance.onstart = () => { status.textContent = ''; markPlaying(); };
-      utterance.onerror = event => {
-        if (!['canceled','interrupted'].includes(event.error)) {
-          status.textContent = 'Аудио недоступно. Можно открыть текст записи и продолжить урок.';
-          document.querySelector('#audio-fallback').hidden = false;
-        }
-      };
-      const current = utterance;
-      current.onend = () => { if (utterance === current) utterance = null; };
-      engine.speak(current);
-    };
-    document.querySelector('#stop-audio').onclick = stopSpeech;
-    const fallback = document.querySelector('#audio-fallback');
-    fallback.ontoggle = () => { if (fallback.open) markPlaying(); };
-    speed.onclick = () => {
-      speechSpeed = speechSpeed === 1 ? .8 : 1;
-      speed.textContent = 'Скорость '+String(speechSpeed).replace('.',',')+'×';
-      if (utterance) document.querySelector('#speak-audio').click();
-    };
-  }
+  if (stage === 1) bindAudio(lesson,draft);
   if (form && !draft.checked[stage]) {
     const inputs = [...form.querySelectorAll('input')];
     inputs.forEach((input,i) => input.addEventListener('input',() => {
@@ -277,7 +333,7 @@ function bindLesson() {
     });
   }
   document.querySelector('#next-stage')?.addEventListener('click',() => {
-    draft.stage++;
+    draft.stage = 1;
     save();
     render(true);
   });
@@ -286,7 +342,7 @@ function bindLesson() {
 function finish(lesson,draft) {
   const count = (questions,stage) => questions.filter((q,i) => correct(q,draft.answers[stage][i])).length;
   result = {id:lesson.id,repeat:draft.repeat,date:new Date().toISOString(),
-    g:count(draft.repeat ? lesson.extra : lesson.grammar,0),l:count(lesson.questions,1)};
+    g:count(grammarFor(lesson,draft),0),l:count(lesson.questions,1)};
   state.history.push(result);
   delete state.drafts[lesson.id];
   state.active = null;
@@ -298,10 +354,10 @@ function resultView() {
   const lesson = lessonMap.get(result.id);
   const next = recommend();
   return intro('Урок завершён',lesson.title) + `<div class="metrics">
-    <div class="metric"><strong>${result.g} / ${lesson.grammar.length}</strong><small>Грамматика</small></div>
-    <div class="metric"><strong>${result.l} / 3</strong><small>Аудирование</small></div>
+    <div class="metric"><strong>${result.g} / ${result.repeat && lesson.extra.length ? lesson.extra.length : lesson.grammar.length}</strong><small>Грамматика</small></div>
+    <div class="metric"><strong>${result.l} / ${lesson.questions.length}</strong><small>Аудирование</small></div>
     <div class="metric"><strong>${Math.round(rate(result)*100)}%</strong><small>Ответы по ключу</small></div>
-    </div><div class="actions"><button class="primary" data-start="${next.id}" data-repeat="${!!next.repeat}">${next.label}</button><button data-page="home">На главную</button></div>`;
+    </div><div class="actions">${next ? `<button class="primary" data-start="${next.id}" data-repeat="${!!next.repeat}">${next.label}</button>` : ''}<button data-page="home">На главную</button></div>`;
 }
 function backup() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
